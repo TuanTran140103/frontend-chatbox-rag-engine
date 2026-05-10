@@ -1,0 +1,430 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  .ocr-card {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #0a0a0f;
+    border-radius: 20px;
+    padding: 48px 44px;
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #1e1e2e;
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  .glow-orb {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    top: -80px;
+    right: -60px;
+    pointer-events: none;
+  }
+
+  .glow-orb2 {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
+    bottom: 40px;
+    left: -40px;
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(99,102,241,0.12);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #a5b4fc;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6366f1;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .headline {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f1f5f9;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.02em;
+  }
+
+  .headline span {
+    background: linear-gradient(135deg, #6366f1, #a78bfa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtext {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 0 36px 0;
+    max-width: 480px;
+  }
+
+  .scan-demo {
+    background: #0f0f1a;
+    border: 1px solid #1e2035;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 32px;
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    overflow: hidden;
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(99,102,241,0.8), rgba(52,211,153,0.6), transparent);
+    animation: scanDown 2.4s linear infinite;
+  }
+
+  @keyframes scanDown {
+    0% { top: 0; opacity: 0; }
+    5% { opacity: 1; }
+    95% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .doc-label {
+    font-size: 10px;
+    color: #334155;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .doc-line {
+    height: 8px;
+    border-radius: 4px;
+    background: #1e2a3a;
+    margin-bottom: 8px;
+  }
+
+  .doc-line.lg { width: 88%; }
+  .doc-line.md { width: 72%; }
+  .doc-line.sm { width: 55%; }
+  .doc-line.xs { width: 38%; }
+
+  .result-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #1a1f33;
+  }
+
+  .result-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(52,211,153,0.12);
+    border: 1px solid rgba(52,211,153,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .result-text {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  .result-text strong {
+    color: #34d399;
+    font-weight: 500;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .metric-card {
+    background: #0f0f1a;
+    border: 1px solid #1e2035;
+    border-radius: 10px;
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .metric-card:hover {
+    border-color: rgba(99,102,241,0.4);
+  }
+
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .metric-card.speed::after { background: linear-gradient(90deg, #6366f1, #818cf8); }
+  .metric-card.accuracy::after { background: linear-gradient(90deg, #34d399, #6ee7b7); }
+  .metric-card.lang::after { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .metric-card.speed .metric-value { color: #818cf8; }
+  .metric-card.accuracy .metric-value { color: #34d399; }
+  .metric-card.lang .metric-value { color: #fbbf24; }
+
+  .metric-unit {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .features-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .feature-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(30,32,50,0.8);
+    border: 1px solid #1e2035;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+
+  .chip-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+
+  .chip-dot.blue { background: #6366f1; }
+  .chip-dot.green { background: #34d399; }
+  .chip-dot.amber { background: #f59e0b; }
+  .chip-dot.pink { background: #f472b6; }
+  .chip-dot.teal { background: #2dd4bf; }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #1a1f2e;
+    padding-top: 24px;
+  }
+
+  .cta-left {
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .cta-left strong {
+    display: block;
+    color: #64748b;
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .cta-btn {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(99,102,241,0.45);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #312e81, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: -0.01em;
+  }
+
+  .logo-tagline {
+    font-size: 11px;
+    color: #475569;
+    letter-spacing: 0.05em;
+  }
+</style>
+
+<div class="ocr-card">
+  <div class="bg-grid"></div>
+  <div class="glow-orb"></div>
+  <div class="glow-orb2"></div>
+
+  <div style="position:relative; z-index:1;">
+
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="4" width="7" height="5" rx="1.5" fill="rgba(255,255,255,0.9)"/>
+          <rect x="11" y="4" width="7" height="5" rx="1.5" fill="rgba(165,180,252,0.7)"/>
+          <rect x="2" y="11" width="16" height="2" rx="1" fill="rgba(255,255,255,0.4)"/>
+          <rect x="2" y="15" width="10" height="2" rx="1" fill="rgba(255,255,255,0.25)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">VisionOCR</div>
+        <div class="logo-tagline">OPTICAL CHARACTER RECOGNITION</div>
+      </div>
+    </div>
+
+    <div class="badge">
+      <div class="badge-dot"></div>
+      AI-Powered Engine v3.0
+    </div>
+
+    <h1 class="headline">Nhận dạng văn bản<br><span>siêu nhanh & chính xác</span></h1>
+    <p class="subtext">Trích xuất ký tự từ ảnh, PDF, tài liệu scan chỉ trong mili-giây — độ chính xác lên tới 99.7% với mọi loại font và ngôn ngữ.</p>
+
+    <div class="scan-demo">
+      <div class="scan-line"></div>
+      <div class="doc-label">Input document</div>
+      <div class="doc-line lg"></div>
+      <div class="doc-line md"></div>
+      <div class="doc-line sm"></div>
+      <div class="doc-line xs"></div>
+      <div class="result-row">
+        <div class="result-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 7.5L5.5 10.5L11.5 4" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="result-text">
+          Đã trích xuất <strong>847 ký tự</strong> · Độ chính xác <strong>99.6%</strong> · Thời gian <strong>0.12s</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card speed">
+        <div class="metric-value">0.1<span class="metric-unit">s</span></div>
+        <div class="metric-label">Tốc độ xử lý</div>
+      </div>
+      <div class="metric-card accuracy">
+        <div class="metric-value">99.7<span class="metric-unit">%</span></div>
+        <div class="metric-label">Độ chính xác</div>
+      </div>
+      <div class="metric-card lang">
+        <div class="metric-value">50<span class="metric-unit">+</span></div>
+        <div class="metric-label">Ngôn ngữ</div>
+      </div>
+    </div>
+
+    <div class="features-row">
+      <div class="feature-chip"><div class="chip-dot blue"></div>PDF & hình ảnh</div>
+      <div class="feature-chip"><div class="chip-dot green"></div>Tài liệu scan</div>
+      <div class="feature-chip"><div class="chip-dot amber"></div>Nhận dạng bảng biểu</div>
+      <div class="feature-chip"><div class="chip-dot pink"></div>Tiếng Việt có dấu</div>
+      <div class="feature-chip"><div class="chip-dot teal"></div>REST API</div>
+    </div>
+
+    <div class="cta-row">
+      <div class="cta-left">
+        Dùng thử miễn phí
+        <strong>Không cần thẻ tín dụng</strong>
+      </div>
+      <button class="cta-btn" onclick="sendPrompt('Tôi muốn tích hợp OCR này vào dự án của mình, bắt đầu từ đâu?')">
+        Bắt đầu ngay
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</div>
